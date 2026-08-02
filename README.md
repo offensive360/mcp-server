@@ -26,7 +26,7 @@ You need an Offensive360 **External scan token**:
 claude mcp add offensive360 \
   -e O360_URL=https://sast.offensive360.com \
   -e O360_TOKEN=<your-token> \
-  -- npx -y github:offensive360/mcp-server
+  -- npx -y o360-mcp
 ```
 
 ### Claude Desktop / Cursor (JSON)
@@ -36,7 +36,7 @@ claude mcp add offensive360 \
   "mcpServers": {
     "offensive360": {
       "command": "npx",
-      "args": ["-y", "github:offensive360/mcp-server"],
+      "args": ["-y", "o360-mcp"],
       "env": {
         "O360_URL": "https://sast.offensive360.com",
         "O360_TOKEN": "<your-token>"
