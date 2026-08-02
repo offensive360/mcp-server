@@ -1,0 +1,39 @@
+{
+  "name": "o360-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Offensive360 — run SAST scans on a directory and get findings back inside your AI assistant",
+  "type": "module",
+  "bin": {
+    "o360-mcp": "src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "archiver": "^7.0.1",
+    "zod": "^3.24.0"
+  },
+  "mcpName": "io.github.offensive360/o360-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/offensive360/mcp-server.git"
+  },
+  "homepage": "https://offensive360.com/free-for-open-source/",
+  "license": "MIT",
+  "author": "O360 B.V.",
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "sast",
+    "security",
+    "static-analysis",
+    "offensive360"
+  ]
+}
