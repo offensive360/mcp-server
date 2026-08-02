@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.offensive360/o360-mcp",
+  "name": "io.github.JameelNabbo/o360-mcp",
   "description": "Run Offensive360 SAST scans (60+ languages) on local code; findings with file/line and fixes",
   "repository": {
     "url": "https://github.com/offensive360/mcp-server",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "o360-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       },
