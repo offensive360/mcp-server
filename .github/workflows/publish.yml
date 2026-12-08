@@ -118,9 +118,14 @@ jobs:
           elif [ "$GITHUB_REF_TYPE" != "tag" ]; then
             echo "Manual run: a tag v$VERSION would publish $SERVER $VERSION to the registry (answer for that version now: $CODE)."
           else
-            for attempt in 1 2 3 4 5 6; do
+            # npm can take several minutes to serve a new version, and the registry checks npm before it accepts the entry.
+            for attempt in $(seq 1 36); do
               if npm view "$PACKAGE@$VERSION" version > /dev/null 2>&1; then break; fi
-              echo "waiting for npm to serve $PACKAGE@$VERSION"; sleep 10
+              if [ "$attempt" = "36" ]; then
+                echo "npm does not serve $PACKAGE@$VERSION yet. Start the failed job again later: the npm step then skips the published version."
+                exit 1
+              fi
+              echo "waiting for npm to serve $PACKAGE@$VERSION"; sleep 15
             done
             "$RUNNER_TEMP/mcp-publisher" publish
           fi

@@ -17,5 +17,6 @@ Notes:
 - npm receives the package through trusted publishing from this workflow; no npm token is stored.
 - The registry confirms the domain through the key in the repository secret `MCP_PRIVATE_KEY`; its public half is served at `https://offensive360.com/.well-known/mcp-registry-auth`.
 - Starting the workflow by hand runs every check and the registry sign-in without publishing.
+- npm can take several minutes to serve a new version. The registry step waits up to nine minutes for it, because the registry checks npm before it accepts the entry.
 - Both publish steps skip a version that is already published, so a failed run can be started again.
 - A published version cannot be changed. A correction is a new version.
