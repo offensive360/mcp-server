@@ -6,7 +6,7 @@ Claude Desktop, Cursor, and any other MCP client two tools:
 
 | Tool | What it does |
 |---|---|
-| `o360_scan_path` | Zips a local directory, runs a full SAST scan (60+ languages, taint/data-flow analysis), returns findings with file/line, severity, and fixes |
+| `o360_scan_path` | Zips a local directory, runs a full SAST scan (taint and data-flow analysis for the [supported languages](https://offensive360.com/products/sast/languages/)), returns findings with file/line, severity, and fixes |
 | `o360_scan_status` | Queue position of a running scan |
 
 Ask your assistant things like *"scan this project with Offensive360 and fix the criticals"* —
@@ -61,5 +61,6 @@ talks only to the instance you configure.
 ## About Offensive360
 
 One platform for SAST, DAST, MAST, SCA, malware & binary analysis, and license
-compliance — flat pricing, cloud or fully air-gapped on-premise.
+compliance, in the cloud, on-premise or air-gapped. The licence is annual and quoted per scope,
+with no per-developer seat fee.
 [offensive360.com](https://offensive360.com) · [Book a demo](https://offensive360.com/demo/)
