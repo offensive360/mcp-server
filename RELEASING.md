@@ -1,0 +1,21 @@
+# Releasing
+
+A release is one commit and one tag. The workflow `Publish package` does the rest.
+
+1. Set the new version in four places: `package.json`, `server.json` (two fields) and the `McpServer` line in `src/index.js`.
+2. Commit, then push the commit and a tag with the same number:
+
+   ```bash
+   git tag v1.0.4
+   git push origin main v1.0.4
+   ```
+
+3. The workflow checks that the four versions and the tag agree, runs the start-up test (`node test/smoke.mjs`), publishes the package to npm and publishes the entry to the MCP registry.
+
+Notes:
+
+- npm receives the package through trusted publishing from this workflow; no npm token is stored.
+- The registry confirms the domain through the key in the repository secret `MCP_PRIVATE_KEY`; its public half is served at `https://offensive360.com/.well-known/mcp-registry-auth`.
+- Starting the workflow by hand runs every check and the registry sign-in without publishing.
+- Both publish steps skip a version that is already published, so a failed run can be started again.
+- A published version cannot be changed. A correction is a new version.
