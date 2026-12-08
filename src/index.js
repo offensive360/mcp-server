@@ -95,11 +95,11 @@ function formatFindings(data, maxDetails = 50) {
   return lines.join('\n');
 }
 
-const server = new McpServer({ name: 'offensive360', version: '1.0.0' });
+const server = new McpServer({ name: 'offensive360', version: '1.0.3' });
 
 server.tool(
   'o360_scan_path',
-  'Run an Offensive360 SAST scan on a local directory (60+ languages, taint/data-flow analysis). ' +
+  'Run an Offensive360 SAST scan on a local directory (taint and data-flow analysis for the supported languages). ' +
   'Uploads the directory as a zip, waits for the scan, and returns the findings with file/line, ' +
   'severity, and remediation guidance. Typical duration: 1–5 minutes.',
   {
