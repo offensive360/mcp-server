@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.offensive360/o360-mcp",
   "description": "Run Offensive360 SAST scans on local code; findings with file/line and fixes",
   "repository": {
