@@ -15,7 +15,8 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import archiver from 'archiver';
-import { existsSync, statSync } from 'node:fs';
+import readdirGlob from 'readdir-glob';
+import { existsSync, statSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
 const BASE_URL = (process.env.O360_URL || 'https://sast.offensive360.com').replace(/\/+$/, '');
@@ -34,17 +35,37 @@ function sevName(v) {
   return ['safe', 'low', 'medium', 'high', 'critical'].includes(s) ? s : 'medium';
 }
 
+// True when the real path of file lies inside root (root is a real path itself).
+function isInside(root, file) {
+  try {
+    const rel = path.relative(root, realpathSync(file));
+    return rel !== '' && rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel);
+  } catch {
+    return false;
+  }
+}
+
 async function zipDirectory(dir, extraExcludes = []) {
   const ignore = [...DEFAULT_EXCLUDES, ...extraExcludes].flatMap((d) => [`${d}/**`, `**/${d}/**`]);
   const archive = archiver('zip', { zlib: { level: 6 } });
   const chunks = [];
   archive.on('data', (c) => chunks.push(c));
+  // Symbolic links are not followed and not packed. Only regular files and directories whose real
+  // path lies inside the scanned directory go into the archive. The walk starts at the directory as
+  // it was given; root is the reference for that check.
+  const root = realpathSync(dir);
   const done = new Promise((resolve, reject) => {
     archive.on('end', resolve);
     archive.on('error', reject);
+    const walk = readdirGlob(dir, { pattern: '**/*', ignore, dot: true, stat: true });
+    walk.on('match', (m) => {
+      if ((m.stat.isFile() || m.stat.isDirectory()) && isInside(root, m.absolute)) {
+        archive.file(m.absolute, { name: m.relative, stats: m.stat });
+      }
+    });
+    walk.on('error', reject);
+    walk.on('end', () => archive.finalize());
   });
-  archive.glob('**/*', { cwd: dir, ignore, dot: true });
-  archive.finalize();
   await done;
   return Buffer.concat(chunks);
 }
@@ -95,7 +116,7 @@ function formatFindings(data, maxDetails = 50) {
   return lines.join('\n');
 }
 
-const server = new McpServer({ name: 'offensive360', version: '1.0.3' });
+const server = new McpServer({ name: 'offensive360', version: '1.0.4' });
 
 server.tool(
   'o360_scan_path',

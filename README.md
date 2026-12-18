@@ -55,6 +55,7 @@ talks only to the instance you configure.
   The default client timeout is 900s (`timeout_seconds` parameter to override).
 - Common junk directories (`node_modules`, `.git`, `dist`, …) are excluded from the
   upload automatically; add more via the `exclude` parameter.
+- Symbolic links in the scanned directory are not followed and not uploaded.
 - Findings are also visible in your Offensive360 dashboard with full data-flow traces.
 - Requires Node 18+.
 
